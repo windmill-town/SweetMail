@@ -1,5 +1,7 @@
 # SweetMail
 
+> 这是 WindmillTown 从 2026-12-30 起维护的修改版，原版是 [MrXiaoM/SweetMail](https://github.com/MrXiaoM/SweetMail)。改动见 [windmill 分支的提交记录](https://github.com/windmill-town/SweetMail/compare/v1...windmill)，许可证同为 AGPL-3.0。
+
 便于玩家使用的图形化邮件系统，支持邮件携带物品等附件，支持 BC 跨服通知，支持跨服务器查看、发送邮件。
 
 ## 简介
