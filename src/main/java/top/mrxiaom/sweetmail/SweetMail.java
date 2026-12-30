@@ -49,6 +49,7 @@ import top.mrxiaom.sweetmail.utils.*;
 import top.mrxiaom.sweetmail.utils.inventory.BukkitInventoryFactory;
 import top.mrxiaom.sweetmail.utils.inventory.InventoryFactory;
 import top.mrxiaom.sweetmail.utils.inventory.PaperInventoryFactory;
+import top.mrxiaom.sweetmail.utils.items.ItemProvider;
 import top.mrxiaom.sweetmail.utils.scheduler.FoliaLibScheduler;
 import top.mrxiaom.sweetmail.utils.scheduler.IScheduler;
 
@@ -134,6 +135,14 @@ public class SweetMail extends JavaPlugin implements Listener, TabCompleter, Plu
     public void unregisterPlayerList(AbstractPlayerListProvider provider) {
         playerListProviders.remove(provider);
         playerListProviders.sort(Comparator.comparingInt(AbstractPlayerListProvider::priority));
+    }
+
+    /**
+     * 注册图标物品，使其它插件的物品也可以作为邮件图标
+     * @param prefix 图标的前缀，如 <code>mythic-</code>，会替换已有的相同前缀
+     */
+    public void registerItemProvider(String prefix, ItemProvider provider) {
+        ItemStackUtil.registerItemProvider(prefix, provider);
     }
 
     @Nullable

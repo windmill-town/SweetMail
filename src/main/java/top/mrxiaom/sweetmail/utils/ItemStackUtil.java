@@ -79,6 +79,10 @@ public class ItemStackUtil {
         ItemProvider.loadBuiltIn(itemProviders);
     }
 
+    public static void registerItemProvider(String prefix, ItemProvider provider) {
+        itemProviders.put(prefix, provider);
+    }
+
     public static ComponentSerializer<Component, ?, String> serializer() {
         if (api.isTextUseComponent()) {
             return GsonComponentSerializer.gson();
