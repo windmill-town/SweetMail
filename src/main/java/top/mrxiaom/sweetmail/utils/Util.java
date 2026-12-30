@@ -17,6 +17,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.Server;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
@@ -239,6 +240,22 @@ public class Util {
 
     public static ByteArrayDataOutput newDataOutput() {
         return new ByteArrayDataOutputStream(new ByteArrayOutputStream());
+    }
+
+    /**
+     * 玩家是否使用正版 uuid。<br>
+     * 在 Velocity、BungeeCord 等代理端后面的子服，其自身的 online-mode 总是 false，需要读取 Paper 配置中代理端的模式
+     */
+    public static boolean isServerOnlineMode() {
+        if (Bukkit.getOnlineMode()) return true;
+        try {
+            Object config = Server.class.getMethod("getServerConfig").invoke(Bukkit.getServer());
+            return (boolean) Class.forName("io.papermc.paper.configuration.ServerConfiguration")
+                    .getMethod("isProxyOnlineMode")
+                    .invoke(config);
+        } catch (ReflectiveOperationException | LinkageError ignored) { // 旧版本 Paper 或非 Paper 服务端
+            return false;
+        }
     }
 
     public static String getPlayerName(String s) {

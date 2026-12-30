@@ -458,7 +458,7 @@ public class SweetMail extends JavaPlugin implements Listener, TabCompleter, Plu
                 break;
             case "auto":
             default:
-                onlineMode = Bukkit.getOnlineMode();
+                onlineMode = Util.isServerOnlineMode();
                 break;
         }
         bundleMaxSlots = config.getInt("bundle-max-slots", 7);
