@@ -88,7 +88,7 @@ public class DraftManager extends AbstractPluginHolder {
         defaultTitle = config.getString("default.title", "未命名邮件");
 
         onDisable();
-        if (Bukkit.spigot().getConfig().getBoolean("settings.bungeecord", false)) {
+        if (Util.isBehindProxy()) {
             bungeeTimer = plugin.getScheduler().runTaskTimer(() -> {
                 Player player = Iterables.getFirst(Bukkit.getOnlinePlayers(), null);
                 if (player == null) return;

@@ -247,11 +247,25 @@ public class Util {
      * 在 Velocity、BungeeCord 等代理端后面的子服，其自身的 online-mode 总是 false，需要读取 Paper 配置中代理端的模式
      */
     public static boolean isServerOnlineMode() {
-        if (Bukkit.getOnlineMode()) return true;
+        return Bukkit.getOnlineMode() || getPaperServerConfig("isProxyOnlineMode");
+    }
+
+    /**
+     * 是否从 BungeeCord 通道获取代理端的在线玩家列表
+     */
+    public static boolean isBehindProxy() {
+        try {
+            return Bukkit.spigot().getConfig().getBoolean("settings.bungeecord", false);
+        } catch (LinkageError ignored) { // Paper 26.4 移除了 spigot.yml 以及它的接口
+            return getPaperServerConfig("isProxyEnabled");
+        }
+    }
+
+    private static boolean getPaperServerConfig(String method) {
         try {
             Object config = Server.class.getMethod("getServerConfig").invoke(Bukkit.getServer());
             return (boolean) Class.forName("io.papermc.paper.configuration.ServerConfiguration")
-                    .getMethod("isProxyOnlineMode")
+                    .getMethod(method)
                     .invoke(config);
         } catch (ReflectiveOperationException | LinkageError ignored) { // 旧版本 Paper 或非 Paper 服务端
             return false;
