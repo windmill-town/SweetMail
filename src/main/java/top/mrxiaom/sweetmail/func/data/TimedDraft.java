@@ -51,7 +51,7 @@ public class TimedDraft {
                     .orElseThrow(IllegalStateException::new);
         String senderName = draft.advSenderDisplay != null && !draft.advSenderDisplay.isEmpty()
                 ? draft.advSenderDisplay
-                : Util.getOfflinePlayerByNameOrUUID(draft.sender)
+                : serverSender ? draft.sender : Util.getOfflinePlayerByNameOrUUID(draft.sender)
                     .map(OfflinePlayer::getName)
                     .orElseThrow(IllegalStateException::new);
         return new TimedDraft(id, senderUUID, senderName, draft.deepClone(), timestamp);

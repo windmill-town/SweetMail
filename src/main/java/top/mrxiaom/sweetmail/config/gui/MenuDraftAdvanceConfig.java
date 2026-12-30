@@ -239,7 +239,7 @@ public class MenuDraftAdvanceConfig extends AbstractMenuConfig<MenuDraftAdvanceC
                                         Pair.of("%players_count%", playersCount),
                                         Pair.of("%count%", count));
                                 for (int i = 0; i < count; i++) {
-                                    String name = receivers.get(i);
+                                    String name = Util.getPlayerName(receivers.get(i));
                                     Messages.Command.extensive__chat_entry.tm(player,
                                             Pair.of("%player_name%", name)
                                     );

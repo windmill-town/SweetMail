@@ -219,7 +219,7 @@ public class MenuDraftConfig extends AbstractMenuConfig<MenuDraftConfig.Gui> {
                     receiver = iconReceiverUnset;
                 } else {
                     String name = Util.getPlayerName(draft.receiver);
-                    receiver = Util.getOfflinePlayer(name)
+                    receiver = Util.getOfflinePlayerByNameOrUUID(draft.receiver)
                             .map(OfflinePlayer::getName)
                             .orElseGet(() -> iconReceiverWarnNotExists.replace("%name%", name));
                 }
@@ -569,7 +569,7 @@ public class MenuDraftConfig extends AbstractMenuConfig<MenuDraftConfig.Gui> {
                         plugin.getScheduler().closeInventory(player);
                         plugin.getScheduler().runTaskAsync(() -> {
                             List<String> receivers = DraftManager.inst().generateReceivers(draft);
-                            if (!canSendToYourself) receivers.remove(player.getName());
+                            if (!canSendToYourself) receivers.remove(plugin.getPlayerKey(player));
                             if (receivers.isEmpty()) {
                                 t(player, plugin.prefix() + Messages.Draft.no_receivers.str());
                                 return;

@@ -109,9 +109,9 @@ public class CommandMain extends AbstractPluginHolder implements CommandExecutor
                     String mailSender = senderDisplay.isEmpty() ? timedDraft.draft.sender : IMail.SERVER_SENDER;
                     for (String s : Messages.Command.timed__info__display.list(
                             Pair.of("%id%", id),
-                            Pair.of("%sender%", mailSender),
+                            Pair.of("%sender%", Util.getPlayerName(mailSender)),
                             Pair.of("%senderDisplay%", senderDisplay),
-                            Pair.of("%receiver%", timedDraft.draft.receiver),
+                            Pair.of("%receiver%", Util.getPlayerName(timedDraft.draft.receiver)),
                             Pair.of("%advReceivers%", timedDraft.draft.extensiveReceivers.toLegacyString()))) {
                         t(sender, plugin.prefix() + s);
                     }

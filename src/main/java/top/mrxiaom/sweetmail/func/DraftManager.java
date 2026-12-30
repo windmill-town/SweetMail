@@ -135,7 +135,9 @@ public class DraftManager extends AbstractPluginHolder {
         List<String> receivers = new ArrayList<>();
         if (draft.extensiveReceivers != null) {
             receivers.addAll(draft.advReceivers());
-            receivers.removeIf(draft.manager::isInAdvanceReceiversBlackList);
+            if (!advReceiversBlackList.isEmpty()) {
+                receivers.removeIf(it -> isInAdvanceReceiversBlackList(Util.getPlayerName(it)));
+            }
         } else if (!draft.receiver.isEmpty()) {
             receivers.add(draft.receiver);
         }

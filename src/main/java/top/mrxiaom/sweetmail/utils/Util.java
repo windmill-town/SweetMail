@@ -258,12 +258,29 @@ public class Util {
         }
     }
 
+    /**
+     * 从 {@link SweetMail#getPlayerKey(OfflinePlayer)} 获取玩家名
+     * @return 如果没有这个玩家，返回输入值
+     */
     public static String getPlayerName(String s) {
         if (SweetMail.getInstance().isOnlineMode()) {
-            OfflinePlayer offline = getOfflinePlayer(s).orElse(null);
-            return offline == null || offline.getName() == null ? s : offline.getName();
+            return parseUUID(s).map(playerNameCache::getName).orElse(s);
         }
         return s;
+    }
+
+    /**
+     * 解析 uuid，不带横线的也可以
+     */
+    public static Optional<UUID> parseUUID(String s) {
+        String str = s.length() == 32
+                ? s.replaceFirst("(.{8})(.{4})(.{4})(.{4})(.{12})", "$1-$2-$3-$4-$5")
+                : s;
+        try {
+            return Optional.of(UUID.fromString(str));
+        } catch (IllegalArgumentException e) {
+            return Optional.empty();
+        }
     }
 
     private static Set<String> offlineNameCache;
@@ -278,6 +295,7 @@ public class Util {
     public static Optional<OfflinePlayer> getOfflinePlayer(String name) {
         //noinspection deprecation
         OfflinePlayer p = Bukkit.getOfflinePlayer(name);
+        playerNameCache.remember(p);
         return Optional.of(p);
     }
 
@@ -294,12 +312,7 @@ public class Util {
 
     public static Optional<OfflinePlayer> getOfflinePlayerByNameOrUUID(String s) {
         if (SweetMail.getInstance().isOnlineMode()) {
-            try {
-                UUID uuid = UUID.fromString(s);
-                return getOfflinePlayer(uuid);
-            } catch (IllegalArgumentException e) {
-                return Optional.empty();
-            }
+            return parseUUID(s).flatMap(Util::getOfflinePlayer);
         } else {
             return getOfflinePlayer(s);
         }
